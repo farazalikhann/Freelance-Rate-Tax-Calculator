@@ -1,0 +1,10 @@
+{
+  "name": "freelance-rate-tax-calculator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-country, multi-currency freelance hourly rate & tax calculator. Static site, no build step; this manifest exists only so Node resolves ES modules for the test suite.",
+  "type": "module",
+  "scripts": {
+    "test": "node run-tests.js"
+  }
+}

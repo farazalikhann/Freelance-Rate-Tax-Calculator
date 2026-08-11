@@ -1,0 +1,544 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E" />
+<title>Freelance Rate & Tax Calculator (2026) — What Should You Charge?</title>
+<meta name="description" content="Free freelance hourly rate calculator. Enter your target take-home income and get the hourly rate you need to charge, after self-employment tax, income tax, and business expenses. Built on a plugin tax engine — US live now, more countries coming." />
+<link rel="canonical" href="https://www.freelanceratecalculator.example.com/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Freelance Rate & Tax Calculator (2026)" />
+<meta property="og:description" content="Figure out exactly what to charge as a freelancer, or see what you actually keep after taxes. Free, private, runs entirely in your browser." />
+<meta property="og:url" content="https://www.freelanceratecalculator.example.com/" />
+<meta property="og:site_name" content="Freelance Rate & Tax Calculator" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Freelance Rate & Tax Calculator (2026)" />
+<meta name="twitter:description" content="Figure out exactly what to charge as a freelancer, or see what you actually keep after taxes." />
+
+<link rel="stylesheet" href="style.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Freelance Rate & Tax Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "A free calculator that helps freelancers determine the hourly rate they need to charge to hit a target take-home income, or see their after-tax take-home from a given hourly rate, built on a country-plugin tax engine.",
+  "url": "https://www.freelanceratecalculator.example.com/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I figure out my freelance hourly rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Start from the annual income you want to take home after taxes and expenses, then work backwards: add your business expenses, social contributions, and income tax, then divide by the number of hours per year you can actually bill clients for. This calculator automates that reverse calculation for you." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is self-employment tax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In the US, self-employment tax is the freelancer equivalent of the Social Security and Medicare taxes employers and employees split on a paycheck. Since you're both sides, you pay both halves — 12.4% for Social Security up to an annual wage base, plus 2.9% for Medicare with no cap." }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between effective and marginal tax rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Effective tax rate is your total tax and contributions divided by your total revenue — your average rate. Marginal tax rate is the rate on your next dollar of taxable income. This calculator shows both, and a 'next bracket' indicator showing how much more you can earn before your marginal rate increases." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to pay quarterly estimated taxes as a freelancer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In the US, if you expect to owe $1,000 or more in federal tax for the year, the IRS generally requires quarterly estimated payments to avoid an underpayment penalty. This calculator shows a suggested quarterly schedule based on your numbers." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I charge a day rate or an hourly rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both are different packagings of the same underlying number. This calculator derives a suggested day rate and weekly rate directly from your hourly rate, based on your actual billable hours." }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as non-billable time?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Non-billable time is work you can't invoice a client for directly: admin, bookkeeping, invoicing, sales calls, proposals, and marketing. Most freelancers underestimate this — 20-30% of a working week is typical." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this calculator accurate enough to file my taxes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. This tool is for planning and pricing purposes only. It uses simplifications clearly flagged in the results — for example, US state tax is modeled as a flat effective rate and excludes city taxes. Always confirm your actual tax situation with a CPA or tax professional." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator store or send my financial data anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. All calculations run locally in your browser. Nothing you enter is sent to a server. The only data leaving your browser is what you choose to put in the shareable URL yourself." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which countries does this calculator support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The tax engine is built as a country plugin system so it can grow over time. The United States is live now; more countries are being added." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div>
+      <p class="site-title">Freelance Rate &amp; Tax Calculator</p>
+      <p class="site-tagline">Multi-country tax engine · 100% private, runs in your browser</p>
+    </div>
+    <button type="button" id="dark-mode-toggle" class="icon-btn" aria-label="Toggle dark mode">🌓</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>What should you charge as a freelancer, after taxes?</h1>
+  <p class="lede">
+    Tell this tool how much you want to take home this year (or what you currently charge), and it will work
+    through social contributions and income tax the same way a real tax return would — then hand you back the
+    hourly rate, day rate, and weekly rate that actually gets you there.
+  </p>
+
+  <div id="ad-slot-top" class="ad-slot" aria-hidden="true" data-ad-slot="top-leaderboard">
+    <span class="ad-slot-label">Advertisement</span>
+  </div>
+
+  <p id="freshness-badge" class="freshness-badge" role="status"></p>
+
+  <section id="calculator" class="calculator" data-mode="reverse" aria-labelledby="calculator-heading">
+    <h2 id="calculator-heading" class="visually-hidden">Calculator</h2>
+
+    <div class="mode-toggle" role="group" aria-label="Calculator mode">
+      <button type="button" id="mode-reverse" class="mode-btn" aria-pressed="true">
+        I want to take home $X/year — what's my rate?
+      </button>
+      <button type="button" id="mode-forward" class="mode-btn" aria-pressed="false">
+        I charge $X/hour — what do I keep?
+      </button>
+    </div>
+
+    <form id="calculator-form" class="calc-form">
+      <div class="form-grid">
+
+        <div class="field-group">
+          <div id="reverse-fields">
+            <label for="desired-take-home">Desired take-home pay per year</label>
+            <div class="slider-pair">
+              <input type="range" id="desired-take-home-slider" data-pair="desired-take-home"
+                     min="0" max="300000" step="1000" value="75000" aria-hidden="true" tabindex="-1" />
+              <input type="number" id="desired-take-home" min="0" max="5000000" step="500" value="75000" inputmode="numeric" />
+            </div>
+          </div>
+          <div id="forward-fields" hidden>
+            <label for="hourly-rate">Your hourly rate</label>
+            <div class="slider-pair">
+              <input type="range" id="hourly-rate-slider" data-pair="hourly-rate"
+                     min="0" max="300" step="1" value="85" aria-hidden="true" tabindex="-1" />
+              <input type="number" id="hourly-rate" min="0" max="5000" step="1" value="85" inputmode="numeric" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="country">Country</label>
+          <select id="country"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="filing-status">Filing status</label>
+          <select id="filing-status"></select>
+        </div>
+
+        <div class="field-group" id="region-field-group">
+          <label for="region" id="region-label">State</label>
+          <select id="region"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="business-structure">Business structure</label>
+          <select id="business-structure"></select>
+        </div>
+
+        <div class="field-group full-width" id="generic-fields" hidden>
+          <div class="inline-fields-2col">
+            <div>
+              <label for="generic-effective-tax-rate">Your effective income tax rate</label>
+              <div class="slider-pair">
+                <input type="number" id="generic-effective-tax-rate" min="0" max="70" step="0.5" value="25" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div>
+              <label for="generic-social-contribution-rate">Your social contribution rate</label>
+              <div class="slider-pair">
+                <input type="number" id="generic-social-contribution-rate" min="0" max="40" step="0.5" value="10" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="field-hint">Applied as flat rates directly on net profit — no brackets, no country-specific rules.</p>
+        </div>
+
+        <div class="field-group checkbox-field full-width" id="au-fields" hidden>
+          <label for="has-private-health-insurance">
+            <input type="checkbox" id="has-private-health-insurance" checked />
+            I have private hospital cover
+            <button type="button" class="info-btn" aria-describedby="tip-mls">ⓘ<span class="visually-hidden"> info</span></button>
+            <span role="tooltip" id="tip-mls" class="tooltip">Without private hospital cover, the Medicare Levy Surcharge (up to 1.5%) applies above the income threshold.</span>
+          </label>
+        </div>
+
+        <div class="field-group checkbox-field full-width" id="de-fields" hidden>
+          <label for="church-tax-toggle">
+            <input type="checkbox" id="church-tax-toggle" />
+            I'm registered with a tax-collecting church (Kirchensteuer applies)
+          </label>
+        </div>
+
+        <div class="field-group full-width">
+          <span class="field-label-static" id="hours-mode-label">How do you want to enter your working time?</span>
+          <div class="mode-toggle small" role="group" aria-labelledby="hours-mode-label">
+            <button type="button" id="hours-mode-weekly" class="mode-btn" aria-pressed="true">Weekly hours × weeks worked</button>
+            <button type="button" id="hours-mode-total" class="mode-btn" aria-pressed="false">Total hours per year</button>
+          </div>
+
+          <div id="weekly-hours-fields" class="sub-fields">
+            <label for="weekly-hours">
+              Hours you work per week (client work + admin)
+              <button type="button" class="info-btn" aria-describedby="tip-weekly-hours">ⓘ<span class="visually-hidden"> info</span></button>
+              <span role="tooltip" id="tip-weekly-hours" class="tooltip">Total hours dedicated to your business each week, before non-billable admin time is subtracted below.</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="weekly-hours-slider" data-pair="weekly-hours" min="0" max="60" step="1" value="30" aria-hidden="true" tabindex="-1" />
+              <input type="number" id="weekly-hours" min="0" max="120" step="1" value="30" />
+            </div>
+            <div class="inline-fields">
+              <label for="vacation-weeks">Unpaid vacation (weeks/yr)</label>
+              <input type="number" id="vacation-weeks" min="0" max="20" step="1" value="3" />
+              <label for="public-holidays">Public holidays (days/yr)</label>
+              <input type="number" id="public-holidays" min="0" max="30" step="1" value="10" />
+              <label for="sick-days">Unpaid sick days/yr</label>
+              <input type="number" id="sick-days" min="0" max="60" step="1" value="5" />
+            </div>
+          </div>
+
+          <div id="total-hours-fields" class="sub-fields" hidden>
+            <label for="total-hours">Total hours worked per year</label>
+            <input type="number" id="total-hours" min="0" max="8000" step="10" value="1500" />
+          </div>
+        </div>
+
+        <div class="field-group full-width">
+          <label for="non-billable-percent">
+            Non-billable time (admin, sales, invoicing)
+            <button type="button" class="info-btn" aria-describedby="tip-non-billable">ⓘ<span class="visually-hidden"> info</span></button>
+            <span role="tooltip" id="tip-non-billable" class="tooltip">Time you spend running your business that you can't bill a client for.</span>
+          </label>
+          <div class="slider-pair">
+            <input type="range" id="non-billable-percent-slider" data-pair="non-billable-percent" min="0" max="90" step="1" value="25" aria-hidden="true" tabindex="-1" />
+            <input type="number" id="non-billable-percent" min="0" max="95" step="1" value="25" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field-group full-width">
+          <label for="buffer-percent">Buffer for slow months</label>
+          <div class="slider-pair">
+            <input type="range" id="buffer-percent-slider" data-pair="buffer-percent" min="0" max="50" step="1" value="10" aria-hidden="true" tabindex="-1" />
+            <input type="number" id="buffer-percent" min="0" max="90" step="1" value="10" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+      </div>
+
+      <details id="advanced-panel" class="advanced-wrap">
+        <summary id="advanced-toggle" aria-expanded="false">
+          Advanced: expenses, health insurance, retirement &amp; currency
+        </summary>
+        <div class="form-grid advanced-grid">
+          <div class="field-group"><label for="expense-software">Software &amp; subscriptions ($/yr)</label><input type="number" id="expense-software" min="0" step="50" value="600" /></div>
+          <div class="field-group"><label for="expense-hardware">Hardware ($/yr)</label><input type="number" id="expense-hardware" min="0" step="50" value="500" /></div>
+          <div class="field-group"><label for="expense-insurance">Business insurance ($/yr)</label><input type="number" id="expense-insurance" min="0" step="50" value="400" /></div>
+          <div class="field-group"><label for="expense-coworking">Coworking / office ($/yr)</label><input type="number" id="expense-coworking" min="0" step="50" value="0" /></div>
+          <div class="field-group"><label for="expense-marketing">Marketing ($/yr)</label><input type="number" id="expense-marketing" min="0" step="50" value="300" /></div>
+          <div class="field-group"><label for="expense-subcontractors">Subcontractors ($/yr)</label><input type="number" id="expense-subcontractors" min="0" step="50" value="0" /></div>
+          <div class="field-group"><label for="expense-education">Education ($/yr)</label><input type="number" id="expense-education" min="0" step="50" value="0" /></div>
+          <div class="field-group"><label for="expense-travel">Travel ($/yr)</label><input type="number" id="expense-travel" min="0" step="50" value="0" /></div>
+          <div class="field-group"><label for="health-insurance">Health insurance premium ($/month)</label><input type="number" id="health-insurance" min="0" step="10" value="450" /></div>
+          <div class="field-group"><label for="retirement-annual">Retirement contribution target ($/yr)</label><input type="number" id="retirement-annual" min="0" step="100" value="6000" /></div>
+          <div class="field-group checkbox-field" id="us-fields">
+            <label for="qbi-toggle">
+              <input type="checkbox" id="qbi-toggle" checked />
+              Apply 20% QBI deduction (US)
+              <button type="button" class="info-btn" aria-describedby="tip-qbi">ⓘ<span class="visually-hidden"> info</span></button>
+            </label>
+            <span role="tooltip" id="tip-qbi" class="tooltip">Many self-employed people can deduct 20% of business income before federal tax. It phases out at higher income.</span>
+          </div>
+        </div>
+
+        <h3 class="advanced-subheading">Billing currency &amp; fees</h3>
+        <p class="field-hint">
+          Your home currency (where you pay tax) is fixed by the country you selected above. Billing currency —
+          what clients actually pay you in — can be different.
+        </p>
+        <div class="form-grid advanced-grid">
+          <div class="field-group">
+            <label for="billing-currency">Billing currency</label>
+            <select id="billing-currency"></select>
+          </div>
+          <div class="field-group">
+            <span class="field-label-static">Exchange rate in use</span>
+            <p id="fx-rate-display" class="fx-rate-display" role="status">1 = 1</p>
+          </div>
+          <div class="field-group">
+            <label for="fx-rate-override">
+              Manual rate override
+              <button type="button" class="info-btn" aria-describedby="tip-fx-override">ⓘ<span class="visually-hidden"> info</span></button>
+              <span role="tooltip" id="tip-fx-override" class="tooltip">Leave blank to use the live/cached rate automatically. Enter a number to override it, e.g. your actual bank rate.</span>
+            </label>
+            <input type="number" id="fx-rate-override" min="0" step="0.0001" placeholder="auto" />
+          </div>
+          <div class="field-group">
+            <label for="fx-spread-percent">
+              FX conversion spread
+              <button type="button" class="info-btn" aria-describedby="tip-fx-spread">ⓘ<span class="visually-hidden"> info</span></button>
+              <span role="tooltip" id="tip-fx-spread" class="tooltip">Wise, PayPal, and Payoneer all take a cut converting your billing currency into your home currency, on top of the market rate. Default 2% is a reasonable planning estimate.</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="fx-spread-percent-slider" data-pair="fx-spread-percent" min="0" max="10" step="0.1" value="2" aria-hidden="true" tabindex="-1" />
+              <input type="number" id="fx-spread-percent" min="0" max="20" step="0.1" value="2" />
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="payment-processing-fee-percent">Payment processing fees</label>
+            <div class="slider-pair">
+              <input type="range" id="payment-processing-fee-percent-slider" data-pair="payment-processing-fee-percent" min="0" max="10" step="0.1" value="0" aria-hidden="true" tabindex="-1" />
+              <input type="number" id="payment-processing-fee-percent" min="0" max="20" step="0.1" value="0" />
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    <section class="results" aria-live="polite" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="visually-hidden">Results</h2>
+
+      <div class="headline">
+        <p id="headline-label" class="headline-label">Recommended hourly rate</p>
+        <p id="headline-value" class="headline-value">$0 / hr</p>
+        <p class="headline-sub"><span id="day-rate">$0 / day</span> · <span id="week-rate">$0 / week</span></p>
+        <p id="convergence-warning" class="convergence-warning" hidden>
+          This exact target couldn't be fully solved for — the figures below are the closest reachable estimate.
+        </p>
+      </div>
+
+      <div class="waterfall-wrap">
+        <p class="waterfall-caption">From gross revenue to net take-home</p>
+        <div id="waterfall-container" class="waterfall-container"></div>
+      </div>
+
+      <table class="breakdown-table">
+        <caption class="visually-hidden">Full calculation breakdown</caption>
+        <tbody id="breakdown-tbody"></tbody>
+      </table>
+
+      <div class="rate-context">
+        <p class="rate-line">Effective tax rate: <strong id="effective-rate">0%</strong></p>
+        <p class="rate-line">Marginal tax rate (income tax only): <strong id="marginal-rate">0%</strong></p>
+        <p id="next-bracket" class="next-bracket"></p>
+      </div>
+
+      <div id="quarterly-container" class="quarterly-container">
+        <h3>Quarterly estimated tax schedule</h3>
+      </div>
+
+      <div id="warnings-container" class="warnings-container"></div>
+
+      <p id="plain-explanation" class="plain-explanation"></p>
+
+      <section class="insights-section" aria-labelledby="presets-heading">
+        <h3 id="presets-heading">Try a quick "what if"</h3>
+        <div class="presets-row">
+          <button type="button" id="preset-raise-rate" class="preset-btn">Raise rate 10%</button>
+          <button type="button" id="preset-cut-nonbillable" class="preset-btn">Cut non-billable time to 15%</button>
+          <button type="button" id="preset-add-vacation" class="preset-btn">Add 2 weeks vacation</button>
+        </div>
+      </section>
+
+      <section class="insights-section" aria-labelledby="salary-comparison-heading">
+        <h3 id="salary-comparison-heading">Freelance vs. a full-time job</h3>
+        <div id="salary-comparison" class="salary-comparison"></div>
+      </section>
+
+      <section class="insights-section" aria-labelledby="sensitivity-heading">
+        <h3 id="sensitivity-heading">How sensitive is your take-home to rate?</h3>
+        <p class="field-hint">Net take-home as your hourly rate varies from half to 1.5× the current rate.</p>
+        <div class="sensitivity-wrap">
+          <div id="sensitivity-container"></div>
+        </div>
+      </section>
+
+      <section class="insights-section" aria-labelledby="scenarios-heading">
+        <h3 id="scenarios-heading">Compare scenarios</h3>
+        <div class="scenario-actions">
+          <button type="button" id="save-scenario" class="btn-secondary">Save this scenario</button>
+          <span id="scenario-status" class="copy-status" role="status"></span>
+        </div>
+        <div id="scenario-table-container"></div>
+      </section>
+
+      <div class="results-actions">
+        <button type="button" id="copy-results" class="btn-secondary">Copy results</button>
+        <button type="button" id="export-csv" class="btn-secondary">Export CSV</button>
+        <button type="button" id="export-pdf" class="btn-secondary">Export PDF</button>
+        <span id="copy-status" class="copy-status" role="status"></span>
+      </div>
+    </section>
+  </section>
+
+  <p class="disclaimer">
+    <strong>This is an estimate for planning purposes only, not tax advice.</strong> Please consult a CPA or
+    tax professional before making financial decisions. Every simplification the engine makes is flagged in
+    the breakdown and warnings above, rather than hidden.
+  </p>
+
+  <div id="ad-slot-mid" class="ad-slot" aria-hidden="true" data-ad-slot="mid-content">
+    <span class="ad-slot-label">Advertisement</span>
+  </div>
+
+  <article class="content-article">
+    <h2>How freelance taxes actually work</h2>
+    <p>
+      When you're an employee, taxes feel automatic: your employer withholds income tax and your share of
+      Social Security and Medicare from every paycheck, and quietly pays the other half on your behalf. When
+      you freelance as a sole proprietor, none of that happens for you. You are the payroll department. That
+      means three things you need to actively plan for: self-employment tax, income tax, and the responsibility
+      of paying it yourself — usually in quarterly installments rather than automatically per paycheck.
+    </p>
+    <p>
+      Self-employment tax is the part that surprises people most. It's the freelancer version of FICA — the
+      Social Security and Medicare tax split between employer and employee on a normal paycheck. As a
+      freelancer, you're both sides of that split, so you pay the full 15.3%: 12.4% for Social Security (which
+      stops once your net earnings for the year cross the annual wage base) and 2.9% for Medicare (which never
+      stops, and increases by an extra 0.9% once you cross a high-income threshold). This applies to 92.35% of
+      your net business profit — revenue minus legitimate business expenses — not your gross revenue.
+    </p>
+    <p>
+      On top of self-employment tax, you owe ordinary income tax, calculated progressively across tax brackets
+      after your standard deduction and any deductions you qualify for, like half of your self-employment tax
+      and the Qualified Business Income deduction. The combination is why a freelancer billing $100,000 a year
+      often takes home meaningfully less than an employee earning the same salary — before accounting for the
+      fact that a $100,000 salary usually comes with employer-paid health insurance and retirement matching
+      that a freelancer has to buy themselves.
+    </p>
+
+    <h2>How to actually price yourself</h2>
+    <p>
+      The mistake most new freelancers make is picking a rate that sounds fair for an hour of skilled work,
+      without checking whether that rate — multiplied by the hours they can realistically bill in a year —
+      covers their taxes, expenses, and the lifestyle they're trying to fund. Pricing correctly means working
+      backwards from a target, not forwards from a guess.
+    </p>
+    <p>
+      Start with the number that actually matters to you: how much you want to take home after taxes, usable
+      for rent, savings, and everything else. From there, add back your business expenses and the taxes you'll
+      owe, and you get your required gross revenue for the year. Divide that by your realistic annual billable
+      hours — not your total working hours, but the hours you can actually invoice a client for — and you get
+      the hourly rate you need to charge. That's exactly the calculation this tool runs in reverse mode.
+    </p>
+    <p>
+      The billable-hours number is where most of the pricing math actually lives. A freelancer working a
+      nominal 40-hour week does not bill 40 hours to clients. Time goes to proposals, invoicing, bookkeeping,
+      replying to emails, marketing, professional development, and the inevitable gaps between projects. A
+      realistic freelancer, even a disciplined one, might only convert 60-70% of their working hours into
+      billable hours once you account for that — which is why this calculator has you set a non-billable
+      percentage and a slow-months buffer separately from your raw hours.
+    </p>
+
+    <h2>Common freelance pricing mistakes</h2>
+    <p>
+      The single most common mistake is anchoring your rate to a former salary without adjusting for taxes and
+      benefits. If you made $80,000 as an employee, charging a rate that nets you $80,000 in gross freelance
+      revenue leaves you well behind where you started, because that $80,000 now has to cover self-employment
+      tax, your own health insurance, and your own retirement contributions.
+    </p>
+    <p>
+      The second most common mistake is calculating a rate based on a 40-hour, 52-week year — ignoring
+      vacation, sick time, and non-billable work. This alone can overstate realistic billable hours by 30-40%.
+      The third is treating your rate as fixed once set — tax law changes almost every year, which is also why
+      this tool generates a shareable URL, so you can bookmark your current numbers and revisit them.
+    </p>
+    <p>
+      A fourth, subtler mistake is ignoring the marginal-vs-effective rate distinction entirely. Knowing your
+      effective rate tells you how much of your revenue disappears to tax on average; knowing your marginal
+      rate — and how close you are to the next bracket — tells you what an extra project this quarter actually
+      nets you, which matters when you're deciding whether it's worth taking.
+    </p>
+
+    <h2>Quarterly estimated taxes, in plain terms</h2>
+    <p>
+      Because no employer withholds tax from your freelance income, tax authorities generally expect you to pay
+      as you go, in installments across the year, rather than in one lump sum at filing time. In the US, if you
+      expect to owe $1,000 or more in federal tax for the year, you're typically required to make quarterly
+      payments — and skipping them can mean an underpayment penalty even if you pay everything you owe by the
+      filing deadline.
+    </p>
+    <p>
+      A simple way to stay on top of it: take the effective tax rate this calculator shows you, apply it to
+      your revenue as it arrives, and set that amount aside in a separate account immediately rather than
+      waiting until the payment deadline to figure out what you owe.
+    </p>
+  </article>
+
+  <section class="country-guides" aria-labelledby="country-guides-heading">
+    <h2 id="country-guides-heading">Country-specific tax guides</h2>
+    <p>Each country has its own quirks — read the full breakdown for yours:</p>
+    <ul>
+      <li><a href="us-freelance-taxes.html">United States: self-employment tax, QBI, and quarterly payments</a></li>
+      <li><a href="uk-freelance-taxes.html">United Kingdom: Class 4 NIC, the 60% trap, and payments on account</a></li>
+      <li><a href="india-freelance-taxes.html">India: Section 44ADA, the New Regime, and advance tax</a></li>
+      <li><a href="canada-freelance-taxes.html">Canada: CPP/CPP2, provincial tax, and Quebec's abatement</a></li>
+      <li><a href="australia-freelance-taxes.html">Australia: the Medicare Levy and no state tax</a></li>
+      <li><a href="germany-freelance-taxes.html">Germany: the Einkommensteuer formula and the Grundfreibetrag</a></li>
+    </ul>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <div class="faq-item"><h3>How do I figure out my freelance hourly rate?</h3><p>Start from the annual income you want to take home after taxes and expenses, then work backwards: add your business expenses, social contributions, and income tax, then divide by the number of hours per year you can actually bill clients for. This calculator automates that reverse calculation for you.</p></div>
+    <div class="faq-item"><h3>What is self-employment tax?</h3><p>In the US, self-employment tax is the freelancer equivalent of the Social Security and Medicare taxes employers and employees split on a paycheck. Since you're both sides, you pay both halves — 12.4% for Social Security up to an annual wage base, plus 2.9% for Medicare with no cap.</p></div>
+    <div class="faq-item"><h3>What's the difference between effective and marginal tax rate?</h3><p>Effective tax rate is your total tax and contributions divided by your total revenue — your average rate. Marginal tax rate is the rate on your next dollar of taxable income. This calculator shows both, plus a "next bracket" indicator.</p></div>
+    <div class="faq-item"><h3>Do I need to pay quarterly estimated taxes as a freelancer?</h3><p>In the US, if you expect to owe $1,000 or more in federal tax for the year, the IRS generally requires quarterly estimated payments to avoid an underpayment penalty. This calculator shows a suggested schedule based on your numbers.</p></div>
+    <div class="faq-item"><h3>Should I charge a day rate or an hourly rate?</h3><p>Both are different packagings of the same underlying number. This calculator derives a suggested day rate and weekly rate directly from your hourly rate, based on your actual billable hours.</p></div>
+    <div class="faq-item"><h3>What counts as non-billable time?</h3><p>Non-billable time is work you can't invoice a client for directly: admin, bookkeeping, invoicing, sales calls, proposals, and marketing. Most freelancers underestimate this — 20-30% of a working week is typical.</p></div>
+    <div class="faq-item"><h3>Is this calculator accurate enough to file my taxes?</h3><p>No. This tool is for planning and pricing purposes only. Simplifications are clearly flagged in the results — for example, US state tax is modeled as a flat effective rate and excludes city taxes. Always confirm with a CPA.</p></div>
+    <div class="faq-item"><h3>Does this calculator store or send my financial data anywhere?</h3><p>No. All calculations run locally in your browser. Nothing you enter is sent to a server. The only data leaving your browser is what you choose to put in the shareable URL yourself.</p></div>
+    <div class="faq-item"><h3>Which countries does this calculator support?</h3><p>The tax engine is built as a country plugin system so it can grow over time. The United States is live now; more countries are being added.</p></div>
+  </section>
+
+  <div id="ad-slot-bottom" class="ad-slot" aria-hidden="true" data-ad-slot="bottom-leaderboard">
+    <span class="ad-slot-label">Advertisement</span>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="footer-year">2026</span> Freelance Rate &amp; Tax Calculator. For planning purposes only — not tax advice.</p>
+  </div>
+</footer>
+
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>
